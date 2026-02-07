@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Prospera: A comprehensive financial dashboard to track your budget, investments, bills, and net worth. Master your finances with Prospera.">
+    <meta name="keywords"
+        content="finance, budget, personal finance, investment tracker, bill reminder, net worth, Prospera">
+    <meta name="author" content="Prospera Team">
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://prospera.app/">
+    <meta property="og:title" content="Prospera: Financial Mastery">
+    <meta property="og:description"
+        content="Master your personal finances with Prospera. Track income, expenses, investments, and more in one beautiful dashboard.">
+    <meta property="og:image" content="https://prospera.app/images/og-image.jpg">
+
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://prospera.app/">
+    <meta property="twitter:title" content="Prospera: Financial Mastery">
+    <meta property="twitter:description"
+        content="Master your personal finances with Prospera. Track income, expenses, investments, and more in one beautiful dashboard.">
+    <meta property="twitter:image" content="https://prospera.app/images/twitter-image.jpg">
+
+    <title>Prospera: Financial Mastery</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Prospera</h1>
+            <nav>
+                <button id="dashboard-btn" class="nav-btn active">Dashboard</button>
+                <button id="budget-btn" class="nav-btn">Budget Tracking</button>
+                <button id="bills-btn" class="nav-btn">Bill Reminders</button>
+                <button id="goals-btn" class="nav-btn">Financial Goals</button>
+                <button id="reports-btn" class="nav-btn">Reports</button>
+            </nav>
+        </header>
+
+        <main>
+            <!-- Dashboard View -->
+            <section id="dashboard-view" class="view active">
+                <div class="summary-cards">
+                    <div class="card total-income">
+                        <h3>Total Income</h3>
+                        <p id="total-income">$0.00</p>
+                    </div>
+                    <div class="card total-expenses">
+                        <h3>Total Expenses</h3>
+                        <p id="total-expenses">$0.00</p>
+                    </div>
+                    <div class="card net-worth">
+                        <h3>Net Worth</h3>
+                        <p id="net-worth">$0.00</p>
+                    </div>
+                    <div class="card budget-left">
+                        <h3>Budget Remaining</h3>
+                        <p id="budget-remaining">$0.00</p>
+                    </div>
+                </div>
+
+                <div class="charts-container">
+                    <div class="chart">
+                        <h3>Monthly Overview</h3>
+                        <canvas id="monthly-chart"></canvas>
+                    </div>
+                    <div class="chart">
+                        <h3>Expense Categories</h3>
+                        <canvas id="category-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="investments-section">
+                    <h3>Investment Portfolio</h3>
+                    <div class="investment-summary-cards">
+                        <div class="card total-investments">
+                            <h3>Total Investments</h3>
+                            <p id="total-investments">$0.00</p>
+                        </div>
+                        <div class="card investment-gains">
+                            <h3>Total Gains/Losses</h3>
+                            <p id="investment-gains">$0.00</p>
+                        </div>
+                        <div class="card portfolio-value">
+                            <h3>Portfolio Value</h3>
+                            <p id="portfolio-value">$0.00</p>
+                        </div>
+                    </div>
+                    <div class="chart">
+                        <h3>Investment Allocation</h3>
+                        <canvas id="investment-chart"></canvas>
+                    </div>
+                </div>
+
+                <div class="advanced-charts">
+                    <div class="chart">
+                        <h3>Net Worth Trend</h3>
+                        <canvas id="net-worth-chart"></canvas>
+                    </div>
+                    <div class="chart">
+                        <h3>Spending Trends</h3>
+                        <canvas id="spending-trend-chart"></canvas>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Budget Tracking View -->
+            <section id="budget-view" class="view">
+                <div class="budget-controls">
+                    <h2>Budget Tracking</h2>
+                    <form id="transaction-form">
+                        <input type="text" id="description" placeholder="Description" required>
+                        <select id="type">
+                            <option value="income">Income</option>
+                            <option value="expense">Expense</option>
+                        </select>
+                        <input type="number" id="amount" placeholder="Amount" step="0.01" min="0" required>
+                        <select id="category">
+                            <option value="housing">Housing</option>
+                            <option value="utilities">Utilities</option>
+                            <option value="food">Food</option>
+                            <option value="transportation">Transportation</option>
+                            <option value="entertainment">Entertainment</option>
+                            <option value="healthcare">Healthcare</option>
+                            <option value="savings">Savings</option>
+                            <option value="other">Other</option>
+                        </select>
+                        <input type="date" id="date" required>
+                        <button type="submit">Add Transaction</button>
+                    </form>
+                </div>
+
+                <div class="transactions-container">
+                    <h3>Recent Transactions</h3>
+                    <table id="transactions-table">
+                        <thead>
+                            <tr>
+                                <th>Date</th>
+                                <th>Description</th>
+                                <th>Category</th>
+                                <th>Type</th>
+                                <th>Amount</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="transactions-body">
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Bills View -->
+            <section id="bills-view" class="view">
+                <h2>Bill Reminders</h2>
+                <div class="bill-reminders-section">
+                    <div class="bills-controls">
+                        <form id="bill-form">
+                            <input type="text" id="bill-name" placeholder="Bill Name" required>
+                            <input type="number" id="bill-amount" placeholder="Amount" step="0.01" min="0" required>
+                            <input type="date" id="bill-date" required>
+                            <select id="bill-category">
+                                <option value="utilities">Utilities</option>
+                                <option value="rent">Rent/Mortgage</option>
+                                <option value="insurance">Insurance</option>
+                                <option value="loan">Loan Payment</option>
+                                <option value="subscription">Subscription</option>
+                                <option value="other">Other</option>
+                            </select>
+                            <button type="submit">Add Bill</button>
+                        </form>
+                    </div>
+
+                    <div class="bills-list-container">
+                        <h3>Upcoming Bills</h3>
+                        <div id="bills-list">
+                            <!-- Bills will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Goals View -->
+            <section id="goals-view" class="view">
+                <h2>Financial Goals</h2>
+                <div class="goals-section">
+                    <div class="goals-controls">
+                        <form id="goal-form">
+                            <input type="text" id="goal-name" placeholder="Goal Name" required>
+                            <input type="number" id="goal-amount" placeholder="Target Amount" step="0.01" min="0"
+                                required>
+                            <input type="number" id="saved-amount" placeholder="Saved Amount" step="0.01" min="0">
+                            <input type="date" id="goal-date" required>
+                            <button type="submit">Set Goal</button>
+                        </form>
+                    </div>
+
+                    <div class="goals-list-container">
+                        <h3>Your Financial Goals</h3>
+                        <div id="goals-list">
+                            <!-- Goals will be populated here -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Reports View -->
+            <section id="reports-view" class="view">
+                <h2>Financial Reports</h2>
+                <div class="reports-container">
+                    <div class="report-card">
+                        <h3>Monthly Summary</h3>
+                        <div id="monthly-summary"></div>
+                    </div>
+                    <div class="report-card">
+                        <h3>Category Breakdown</h3>
+                        <div id="category-breakdown"></div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Currency Converter Section - Added to Dashboard View -->
+    <div class="currency-converter">
+        <h3>Currency Converter</h3>
+        <div class="converter-form">
+            <input type="number" id="convert-amount" placeholder="Amount" step="0.01">
+            <select id="from-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="CHF">CHF</option>
+                <option value="CNY">CNY (¥)</option>
+            </select>
+            <span>to</span>
+            <select id="to-currency">
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+                <option value="GBP">GBP (£)</option>
+                <option value="JPY">JPY (¥)</option>
+                <option value="CAD">CAD ($)</option>
+                <option value="AUD">AUD ($)</option>
+                <option value="CHF">CHF</option>
+                <option value="CNY">CNY (¥)</option>
+            </select>
+            <button onclick="financeApp.convertCurrency()">Convert</button>
+        </div>
+        <div id="converted-result" style="margin-top: 15px; font-weight: bold;"></div>
+    </div>
+
+    <!-- Export Reports Section -->
+    <div class="export-section">
+        <h3>Export Financial Data</h3>
+        <p>Download your financial information in various formats</p>
+        <div class="export-options">
+            <button class="export-btn" data-format="json">Export as JSON</button>
+            <button class="export-btn" data-format="csv">Export as CSV</button>
+            <button class="export-btn" data-format="pdf">Export as PDF</button>
+        </div>
+    </div>
+
+    <!-- Security Features Section -->
+    <div class="security-section">
+        <h3>Account Security</h3>
+        <div class="password-change">
+            <h4>Change Password</h4>
+            <div>
+                <input type="password" id="password-input" placeholder="New Password">
+                <div class="password-strength">
+                    <div class="strength-meter" id="strength-meter"></div>
+                </div>
+                <div id="strength-text">Enter a password</div>
+                <button onclick="financeApp.changePassword()">Update Password</button>
+            </div>
+        </div>
+        <div class="security-settings">
+            <h4>Security Settings</h4>
+            <div>
+                <label>
+                    <input type="checkbox" id="two-factor"> Enable Two-Factor Authentication
+                </label>
+                <br><br>
+                <label>
+                    <input type="checkbox" id="activity-notify"> Receive Activity Notifications
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal" class="modal-overlay">
+        <div class="modal-content">
+            <h2>Welcome</h2>
+            <div class="auth-tabs">
+                <button id="tab-login" class="auth-tab active" onclick="authApp.switchTab('login')">Login</button>
+                <button id="tab-signup" class="auth-tab" onclick="authApp.switchTab('signup')">Sign Up</button>
+            </div>
+
+            <form id="auth-form">
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" required>
+                </div>
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" required>
+                </div>
+                <div id="auth-error" class="error-message"></div>
+                <button type="submit" id="auth-submit">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="config.js"></script>
+    <script src="supabase-client.js"></script>
+    <script src="app-auth.js"></script>
+    <script src="api/apiUtils.js"></script>
+    <script src="app.js"></script>
+    <script src="api/KimiIntegration.js"></script>
+</body>
+
+</html>
